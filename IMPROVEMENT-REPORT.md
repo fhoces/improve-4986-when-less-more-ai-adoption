@@ -5,8 +5,8 @@
 | Study | When Less Is More: Managing AI Adoption with Adaptive Incentive Design |
 | Authors | Jie Gong, Jiayi Hou, Jin Li, Fei Pu and Xinjue Yao, 2026 |
 | Version used | arXiv 2609.32859 version 1, 26 September 2026 (title page dated 29 September 2026), https://arxiv.org/abs/2609.32859 |
-| Census score before | 3 of 7: method described in detail (the logs of queries and the personnel records of one company, with the sample, the exclusions and a regression with fixed effects stated); no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the firm's records to the main estimate, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (the logs of queries and the personnel records of one company, with the sample, the exclusions and a regression with fixed effects stated); no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the firm's records to the main estimate, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.88 dollars at API list prices: 2.95 for the searches, the code and its checks and 3.93 for the second check and this repository |
