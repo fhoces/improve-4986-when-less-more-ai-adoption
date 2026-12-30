@@ -1,0 +1,9 @@
+column	quantity	printed	decimals	place
+(1) monthly number of queries	beta	-28.69	2	Table 1, column 1, page 19
+(1) monthly number of queries	se	5.81	2	Table 1, column 1, page 19
+(1) monthly number of queries	N	43678	0	Table 1, column 1, page 19
+(2) repeated or off-task queries	beta	-25.97	2	Table 1, column 2, page 19
+(2) repeated or off-task queries	se	3.05	2	Table 1, column 2, page 19
+(3) non-repeated work-related queries	beta	-2.72	2	Table 1, column 3, page 19
+(3) non-repeated work-related queries	se	4.62	2	Table 1, column 3, page 19
+(1) monthly number of queries	beta_over_mean	-0.30	2	text, page 19 ("a 30% decline relative to the sample mean")

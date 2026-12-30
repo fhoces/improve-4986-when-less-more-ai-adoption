@@ -1,0 +1,1 @@
+{"eligible_before_singletons": 43990, "eligible_after_singletons": 43880, "planted_effect_counted": -48.14632960622266, "treated_employee_months": 14399, "small_branches": ["BR767", "BR962", "BR346", "BR112"], "query_rows": 4040453, "seed": 4986}

@@ -1,0 +1,1 @@
+PASTE HERE the system prompt printed in Appendix B.6 of the paper (pages A25 and A26): the text under the heading for the translated system prompt, up to the paragraph on labeled examples. The text is the authors' and is not copied in this repository. The step code/classify_queries.py stops while this line is here.

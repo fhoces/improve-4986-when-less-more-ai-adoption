@@ -1,0 +1,77 @@
+{
+ "estimates": {
+  "y1": {
+   "beta": -48.20434104805486,
+   "se": 2.2210443817501035,
+   "N": 43880,
+   "G": 42,
+   "employees": 4852,
+   "months": 10,
+   "employee_fe_nested_in_cluster": true,
+   "K": "11",
+   "iterations": 12,
+   "mean_y": 74.06978122151322,
+   "label": "(1) monthly number of queries",
+   "pct_of_base": -0.6507963200795054,
+   "pct_bases": {
+    "estimation_sample_mean": 74.06978122151322,
+    "untreated_employee_months_mean": 83.63060954513077,
+    "pre_july_mean_ever_switching": 66.5491473975538
+   }
+  },
+  "y2": {
+   "beta": -40.88651644127297,
+   "se": 1.5313891479451398,
+   "N": 43880,
+   "G": 42,
+   "employees": 4852,
+   "months": 10,
+   "employee_fe_nested_in_cluster": true,
+   "K": "11",
+   "iterations": 12,
+   "mean_y": 48.536599817684596,
+   "label": "(2) repeated or off-task queries",
+   "pct_of_base": -0.8423852637978922,
+   "pct_bases": {
+    "estimation_sample_mean": 48.536599817684596,
+    "untreated_employee_months_mean": 57.523082663410335,
+    "pre_july_mean_ever_switching": 45.445585215605746
+   }
+  },
+  "y3": {
+   "beta": -7.317824606781801,
+   "se": 0.7644813135410128,
+   "N": 43880,
+   "G": 42,
+   "employees": 4852,
+   "months": 10,
+   "employee_fe_nested_in_cluster": true,
+   "K": "11",
+   "iterations": 12,
+   "mean_y": 25.533181403828625,
+   "label": "(3) non-repeated work-related queries",
+   "pct_of_base": -0.28660058028195873,
+   "pct_bases": {
+    "estimation_sample_mean": 25.533181403828625,
+    "untreated_employee_months_mean": 26.107526881720432,
+    "pre_july_mean_ever_switching": 21.10356218194804
+   }
+  }
+ },
+ "notes": {
+  "roster rows in panel months": 92680,
+  "dropped: headquarters rows": 3800,
+  "dropped: AI department rows (outside headquarters)": 280,
+  "dropped: production rows (rest)": 43900,
+  "small branches dropped": "BR112(18);BR346(24);BR767(19);BR962(15)",
+  "smallest kept branch size": 92,
+  "branches in sample": 42,
+  "eligible employee-months before singletons": 43990,
+  "query rows in log": 4040453,
+  "counted query rows": 3681802,
+  "counted queries outside the eligible roster (not used)": 426782,
+  "counted queries with blank category": 19532,
+  "singleton employee-months dropped": 110,
+  "employee-months in estimation": 43880
+ }
+}

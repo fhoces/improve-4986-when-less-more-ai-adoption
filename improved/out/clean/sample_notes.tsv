@@ -1,0 +1,14 @@
+roster rows in panel months	92680
+dropped: headquarters rows	3800
+dropped: AI department rows (outside headquarters)	280
+dropped: production rows (rest)	43900
+small branches dropped	BR112(18);BR346(24);BR767(19);BR962(15)
+smallest kept branch size	92
+branches in sample	42
+eligible employee-months before singletons	43990
+query rows in log	4040453
+counted query rows	3681802
+counted queries outside the eligible roster (not used)	426782
+counted queries with blank category	19532
+singleton employee-months dropped	110
+employee-months in estimation	43880

@@ -1,0 +1,7 @@
+__pycache__/
+*.pdf
+*.zip
+improved/test/fake/
+improved/inputs/*
+!improved/inputs/README.txt
+!improved/inputs/SOURCES.tsv

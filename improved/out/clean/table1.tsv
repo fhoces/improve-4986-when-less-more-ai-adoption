@@ -1,0 +1,4 @@
+column	beta	se	N	clusters	mean_y	beta_over_mean
+(1) monthly number of queries	-48.204341	2.221044	43880	42	74.0698	-0.6508
+(2) repeated or off-task queries	-40.886516	1.531389	43880	42	48.5366	-0.8424
+(3) non-repeated work-related queries	-7.317825	0.764481	43880	42	25.5332	-0.2866

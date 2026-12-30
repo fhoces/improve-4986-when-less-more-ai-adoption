@@ -1,0 +1,99 @@
+FROZEN NOTE, study 4986 (Gong, Hou, Li, Pu and Yao, 2026, "When Less Is More: Managing AI Adoption with Adaptive
+Incentive Design", arXiv 2609.32859 version 1). Clock (from `date`): Tue Dec 29 16:59:19 PST 2026. Written before any
+code of this build was written or run.
+
+WHAT THIS BUILD IS
+Route 3: the firm's query logs and personnel records are private (the firm has a pseudonym, section 2). The authors
+posted no code and no data (search below). This build is code of ours, written from the paper, from the records the
+paper describes to Table 1 column 1, tested only on made-up files. Mark: "our code, never run on the authors' data".
+Target level: 4. Made-up data never give a number of the study; no number computed here is a result of the study.
+
+SEARCH FOR MATERIALS (29 December 2026, 8 requests)
+gh search repos (two title queries): 0. tools/datacite_search.py 4986: 0 candidates. arXiv abs page v1: no code or data
+link, no ancillary files; arXiv v2: 404 (no newer version). jin-li.org home and working-papers page: the study is
+listed with one PDF only. jiegong.net home and working-papers page: abstract and a Google Drive PDF only.
+No page refused the script in this search.
+
+MAIN NUMBER (target, for whoever later holds the data)
+Table 1, column 1 (paper page 19): LowerTarget_jt on the monthly number of queries = -28.69, standard error 5.81
+(clustered by branch), 43,678 observations, month FE and individual FE. Text page 19: "a 30% decline relative to
+the sample mean". The sample mean is not printed.
+Side numbers in the same table: column 2 (repeated or off-task queries) -25.97 (3.05), 43,678; column 3
+(non-repeated work-related) -2.72 (4.62), 43,678. Column 4 (log sales, 6,064 obs.) is not built (sales file of
+eight branches, not needed for the main number).
+These targets go in test/targets.tsv only, never in code/ and never in the generator of made-up files.
+
+MATCH RULE (for real data; frozen in these words)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also
+pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. For -28.69:
+within 4 percent ([-29.84, -27.54]) and rounds to -28.69 at two decimals; its SE must round to 5.81; N = 43,678 is
+the first gate. Agreement between our two computations on the same made-up panel: less than 0.000005 apart
+(relative 1e-6 for SE).
+
+INPUTS EXPECTED (not available; names set in code/settings.py, a stop with a clear message when one is missing)
+1. query_log: one row per query: query_id, employee_id, submitted_at (firm-local timestamp), query_text, and the
+   platform's compliance flag (default column name compliance_counted, 0/1). The paper (section 3.1, page 8) uses
+   "the platform's compliance-counted query measure" and does not say what makes a query count. This is therefore a
+   REQUIRED INPUT column, never a rule of ours: the run stops if it is missing. No switch counts all logged queries.
+2. personnel: one row per employee and month (monthly roster): employee_id, month (YYYY-MM), branch_id, department,
+   job_family (production / non-production), and demographics (female, birth_year, education_years, hire_date) that
+   the main number does not use.
+3. branches: branch_id, is_headquarters (0/1).
+4. rollout: branch_id, switch_month (YYYY-MM of the first month under the 100 target; blank = never switched in the
+   panel). The paper gives only the counts by month (Figure A1); the branch dates come from the firm.
+5. relevance (only for columns 2 and 3): query_id, work_relevance_category, the classifier's output field
+   (Appendix B.6). It is an input column. Our classifier step reads the prompt from the paper's text at run time and
+   calls no model.
+
+CHOICES LEFT OPEN BY THE PAPER (switch name = default; place in the paper; reason)
+1. panel_months = 2025-03 to 2025-12 (section 3.1: "March through December 2025"). March is kept although the mandate
+   began on March 31.
+2. treatment_timing: LowerTarget = 1 from the branch's switch month onward, switch month included (page 7:
+   "Nineteen branches switched to the 100-query threshold immediately in July"; equation 1 "operates under the
+   100-query target in month t"). Absorbing: no branch switches back (page 7).
+3. sample exclusions, applied to the roster month by month: headquarters, the AI department, production workers
+   (job_family != non-production), and the branches with fewer than 30 non-production employees (section 3.1,
+   footnote 3). small_branch_rule = count of distinct non-production employees ever on the branch's roster in the
+   panel after the other exclusions, < 30 (footnote 3 says every remaining branch has at least 80, so a count in
+   one month gives the same four branches; the run prints the counts).
+4. zero months: employee-months on the roster with no counted query get 0 (page 10).
+5. query to month: calendar month of submitted_at, firm-local time as logged; queries of an employee not on the
+   eligible roster that month are not counted (number reported).
+6. branch of an employee-month: the roster's branch in that month (treatment and cluster follow it).
+7. outcome column 1: number of queries with compliance flag = 1 in the employee-month.
+8. singletons: drop_singletons = True (employees with one eligible month are dropped, as Stata's reghdfe does by
+   default; the paper names no software). They do not move the coefficient; they move N. The run prints N both ways.
+9. estimator: OLS with employee and month fixed effects (equation 1), solved by alternating projections to a
+   tolerance of 1e-13; no constant reported.
+10. standard errors: clustered by branch (page 12, 42 clusters), CR1 with factor G/(G-1) x (N-1)/(N-K), K = 1 +
+   (number of months - 1) + 1; employee FE nested in branch are not counted (reghdfe's rule). If an employee changes
+   branch, the employee FE are not nested and are counted in K (printed as a warning).
+11. pct_base for the "30%": the mean of the dependent variable over the estimation sample (page 19 "relative to the
+   sample mean"). Diagnostics only: mean of untreated employee-months; pre-July mean of ever-switching branches.
+12. column 2 and 3 (side outputs, only from the same code): among counted queries, a query is "repeated" if its text
+   exactly duplicates an earlier counted query of the same employee in the same calendar month (page 9, paraphrased in
+   the public copy: same text as an earlier query of the employee in that month); earlier = by submitted_at, then
+   query_id; no normalisation of text (repeat_normalize = none). Low quality = repeated OR category =
+   personal/off-task (page 9). Column 3 = counted minus column 2. A blank category: blank_relevance = "not_offtask"
+   (the query stays in the total, counted as not off-task unless repeated); the number of blanks is printed.
+   Category labels: clearly_work_related, generic_or_weakly_work_related, personal_or_off_task (B.6 example);
+   settable.
+13. whether "repeated" counts against uncounted queries too: no, counted queries only, so that columns 2 + 3 = 1.
+
+TESTS THAT MUST FAIL (planted errors, each applied to a copy of code/ by test/plant_errors.py)
+a. treatment timing off by one month (switch month + 1);
+b. wrong fixed effects (branch FE in place of employee FE);
+c. clustering at the wrong level (by employee);
+d. an excluded group kept (headquarters kept; also the small branches kept);
+e. all logged queries counted in place of the compliance-counted ones.
+Checks that should catch them: N against the generator's own list of eligible employee-months; coefficient and SE
+against a second, separate computation in test/ (exact within-employee demeaning with explicit month dummies and its
+own panel build from the raw files); coefficient against the effect planted in the made-up data (within 3 SE).
+
+WHAT I HAD SEEN OF THE RESULT
+Only the printed Table 1 and text of the paper. No data exist here. Nothing else.
+
+ADDED AT THE SECOND CHECK (clock from date: Tue Dec 29 17:25:06 PST 2026). The defaults above are unchanged and the main computation is the same.
+- New switches: SE_DOF (default reghdfe, the rule of choice 10; all_fe counts every employee effect, as Stata's areg does) and REPEAT_LOOKUP (default counted, choice 13; all_logged looks at earlier uncounted queries too).
+- New tests: a hand-made fixture with known answers (mover, hire, leaver, singleton, a branch small only by non-production staff, repeats of uncounted queries, blank label), checks of the mean and the percent base, nine more planted errors.
+- The classifier step reads its prompt from code/classifier_prompt.txt, which the user fills from Appendix B.6 (pages A25 and A26); it no longer reads or copies the paper's text.
